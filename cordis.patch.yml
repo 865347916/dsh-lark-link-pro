@@ -1,0 +1,22 @@
+# dsh-lark-link-pro bundle patch — inserts the bridge plugin entry into the
+# composition. Users install via `dsh plugin add dsh-lark-link-pro`.
+- insert:
+    - id: lark-link-pro
+      name: 'dsh-lark-link-pro'
+      config:
+        enabled: !!js "process.env.DSH_LARK_LINK_ENABLED ?? 'true'"
+        # Feishu app credentials. Prefer the one-click `/lark setup` flow
+        # (QR registerApp); manual entry writes to ctx.credentials.
+        # Credentials never go here: `/lark setup` (QR) or env DSH_LARK_APP_ID/DSH_LARK_APP_SECRET + `/lark setup` writes ctx.credentials.
+        # groupPolicy: open | mention | keywords | reply
+        groupPolicy: !!js "process.env.DSH_LARK_LINK_GROUP_POLICY ?? 'mention'"
+        # denyList: exact command prefixes denied outright (no prompt, no card).
+        denyList: []
+        # GH #14 inbound request replay: set auto:false to disable the
+        # boot-time automatic replay (pending requests stay in the WAL and can
+        # be dispatched on demand with /lark replay). Env override:
+        # DSH_LARK_AUTO_REPLAY=0.
+        # replay:
+        #   auto: true
+        #   retentionMinutes: 30
+        #   maxAttempts: 2
