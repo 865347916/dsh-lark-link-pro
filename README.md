@@ -1,6 +1,6 @@
 # dsh-lark-link-pro
 
-> DeepSeek Harness × 飞书 / Lark 双向桥接插件。基于 [amlyczz/dsh-lark-link](https://github.com/amlyczz/dsh-lark-link) 0.6.2 的构建产物改造，按 MIT 许可分发。
+> DeepSeek Harness × 飞书 / Lark 双向桥接插件。当前版本 **1.0.0**。基于 [amlyczz/dsh-lark-link](https://github.com/amlyczz/dsh-lark-link) 0.6.x 的构建产物改造，按 MIT 许可分发。
 
 <p align="center">
   <img src="assets/logo.svg" alt="dsh-lark-link-pro logo" width="360"/>
@@ -38,10 +38,10 @@
 | 🚦 **命令三级分流** | 桥接特有命令桥接处理；DSH 注册命令原生执行；`/goal`、未知 `/xxx`、普通消息原样注入 Agent |
 | 🖼 **入站多媒体** | 飞书图片 → 视觉模型看图；文件 → 有界文本提取进提示词 |
 | 📤 **出站多媒体** | 模型经 `lark_send_local_file` 主动回传本地图片 / 文件（工作区白名单 + 大小校验 + 格式自动降级） |
-| 🩺 **一键诊断** | `/doctor` → ZIO 诊断包（含当前会话完整 DSH session log + 脱敏配置 + ISSUE.md），发回飞书 |
+| 🩺 **一键诊断** | `/doctor` → ZIP 诊断包（含当前会话完整 DSH session log + 脱敏配置 + ISSUE.md），发回飞书 |
 | 🔤 **Markdown 渲染** | 回复自动检测 markdown → CardKit 卡片渲染（标题 / 列表 / 代码块 / 表格），纯文本走文本消息 |
 | 🌊 **可选流式输出** | `/lark-config streaming.enabled=true` 热开 CardKit schema 2.0 流式卡片，逐字打印（默认关闭，省流量） |
-| 🎯 **长任务目标驱动** | `/goal <目标>` 直接在飞书启动自主长任务闭环；支持 pause / resume / clear |
+| 🥅 **长任务目标驱动** | `/goal <目标>` 直接在飞书启动自主长任务闭环；支持 pause / resume / clear |
 | 💬 **会话管理与恢复** | `/new` 新会话；`/resume` 极简卡片恢复历史会话；`/workspace <路径>` 切换工作区；按会话完全独立持久化 |
 | 🖥 **复用 DSH Web GUI** | 复用统一管理控制台：4 维监控卡片、一键扫码配置（QR 自动刷新）、实时运行时策略调整 |
 | 🔐 **访问控制** | `allowlist` 限定可对话的 open_id 白名单；`groupPolicy` 群聊触发策略；`denyList` 命令前缀拒绝 |
@@ -52,26 +52,9 @@
 
 ### 安装
 
-**方式 A：npm（推荐）**
+> 当前版本 **1.0.0**，尚未发布到 npm registry；推荐从 GitHub 源码安装，或用本地 tarball。
 
-```bash
-# 安装
-dsh plugin --profile web add dsh-lark-link-pro@latest --ignore-scripts
-
-# 升级
-dsh plugin --profile web update dsh-lark-link-pro --latest --ignore-scripts
-```
-
-**方式 B：本地 tarball**
-
-```bash
-# 在源码目录打包
-npm pack
-# 安装
-dsh plugin --profile web add ./dsh-lark-link-pro-<version>.tgz --ignore-scripts
-```
-
-**方式 C：源码**
+**方式 A：从 GitHub 源码（推荐）**
 
 ```bash
 git clone https://github.com/865347916/dsh-lark-link-pro.git
@@ -80,6 +63,33 @@ npm install
 npm run build
 dsh plugin --profile web add ./ --ignore-scripts
 ```
+
+**方式 B：本地 tarball**
+
+```bash
+# 在源码目录打包
+npm pack
+# 安装
+dsh plugin --profile web add ./dsh-lark-link-pro-1.0.0.tgz --ignore-scripts
+```
+
+**方式 C：npm（发布到 registry 后可用）**
+
+```bash
+dsh plugin --profile web add dsh-lark-link-pro@latest --ignore-scripts
+```
+
+### 升级
+
+源码安装的，重新拉取并构建：
+
+```bash
+git pull
+npm install
+npm run build
+```
+
+直接覆盖安装同一个 profile 后重启 `dsh web` 即生效。将来发布到 npm 后，可用 `dsh plugin --profile web update dsh-lark-link-pro --latest --ignore-scripts`。
 
 > `--ignore-scripts`：飞书 SDK 的传递依赖 protobufjs 带可忽略的 postinstall，pnpm 11 安全策略会拦截并返回非零退出码；加此参数跳过。若 pnpm 已全局放行，可不加。
 
@@ -164,4 +174,4 @@ npm pack           # 产出可分发 tarball
 
 ---
 
-**English**: A bridge plugin that plugs DeepSeek Harness agents into Feishu / Lark: QR-code setup, zero message loss (Outbox + WAL), card-based interactions, and one independent agent per chat. Built on top of [amlyczz/dsh-lark-link](https://github.com/amlyczz/dsh-lark-link) 0.6.2, distributed under MIT.
+**English**: A bridge plugin that plugs DeepSeek Harness agents into Feishu / Lark: QR-code setup, zero message loss (Outbox + WAL), card-based interactions, and one independent agent per chat. Built on top of [amlyczz/dsh-lark-link](https://github.com/amlyczz/dsh-lark-link) 0.6.x, distributed under MIT.
