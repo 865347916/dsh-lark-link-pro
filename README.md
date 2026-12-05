@@ -57,9 +57,15 @@
 
 ### 安装
 
-> 当前版本 **1.0.0**，尚未发布到 npm registry；推荐从 GitHub 源码安装，或用本地 tarball。
+> 当前版本 **1.0.0** 已发布到 npm 公共 registry（[npmjs.com/package/dsh-lark-link-pro](https://www.npmjs.com/package/dsh-lark-link-pro)）；推荐直接 npm 安装，也可从源码或本地 tarball 安装。
 
-**方式 A：从 GitHub 源码（推荐）**
+**方式 A：npm（推荐）**
+
+```bash
+dsh plugin --profile web add dsh-lark-link-pro@latest --ignore-scripts
+```
+
+**方式 B：从 GitHub 源码**
 
 ```bash
 git clone https://github.com/865347916/dsh-lark-link-pro.git
@@ -69,7 +75,7 @@ npm run build
 dsh plugin --profile web add ./ --ignore-scripts
 ```
 
-**方式 B：本地 tarball**
+**方式 C：本地 tarball**
 
 ```bash
 # 在源码目录打包
@@ -78,13 +84,13 @@ npm pack
 dsh plugin --profile web add ./dsh-lark-link-pro-1.0.0.tgz --ignore-scripts
 ```
 
-**方式 C：npm（发布到 registry 后可用）**
+### 升级
+
+npm 安装的，直接更新包：
 
 ```bash
-dsh plugin --profile web add dsh-lark-link-pro@latest --ignore-scripts
+dsh plugin --profile web update dsh-lark-link-pro --latest --ignore-scripts
 ```
-
-### 升级
 
 源码安装的，重新拉取并构建：
 
@@ -94,7 +100,7 @@ npm install
 npm run build
 ```
 
-直接覆盖安装同一个 profile 后重启 `dsh web` 即生效。将来发布到 npm 后，可用 `dsh plugin --profile web update dsh-lark-link-pro --latest --ignore-scripts`。
+更新同一个 profile 后重启 `dsh web` 即生效。
 
 > `--ignore-scripts`：飞书 SDK 的传递依赖 protobufjs 带可忽略的 postinstall，pnpm 11 安全策略会拦截并返回非零退出码；加此参数跳过。若 pnpm 已全局放行，可不加。
 
